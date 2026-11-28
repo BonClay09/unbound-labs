@@ -206,14 +206,14 @@ dialog .ob{position:fixed;top:18px;right:22px;background:#000}
   <p>I'll play it and send you three thumbnail ideas for free. If you like one, we talk.</p>
   <div class="btns">
     <a class="ob" href="https://www.roblox.com/users/447980019/profile" target="_blank" rel="noopener">Roblox</a>
-    <!--DISCORD--><!--/DISCORD-->
+    <button class="ob" id="dc" data-copy="bon_clay" aria-label="Copy Discord username bon_clay">Discord: bon_clay</button>
   </div>
 </section>
 </main>
 
 <footer>
   <span>© 2026 Unbound Labs</span>
-  <span>BonClay · @Dgenerationx007 · GMT+3</span>
+  <span>Discord bon_clay · Roblox @Dgenerationx007 · GMT+3</span>
 </footer>
 
 <dialog id="lb" aria-label="Preview">
@@ -239,6 +239,7 @@ document.addEventListener('click',e=>{
   else{const v=document.createElement('video');v.src=t.dataset.video;v.controls=true;v.autoplay=true;v.playsInline=true;body.append(v)}
   lb.showModal();
 });
+document.getElementById('dc').onclick=e=>{const b=e.currentTarget;navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copied: bon_clay';setTimeout(()=>b.textContent='Discord: bon_clay',1800)}).catch(()=>{})};
 document.getElementById('lbClose').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('close',()=>{body.innerHTML=''});
