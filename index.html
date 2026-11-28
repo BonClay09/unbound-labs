@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unbound Labs: Roblox games, thumbnails and trailers</title>
+<meta name="description" content="Unbound Labs builds Roblox games end to end: gameplay systems in Luau, thumbnails, icons, trailers and launch. Four games live on Roblox.">
+<meta property="og:title" content="Unbound Labs: Roblox games, thumbnails and trailers">
+<meta property="og:description" content="Four Roblox games live. 230,000 lines of Luau. Thumbnails, trailers and gameplay systems.">
+<meta property="og:image" content="img/dc-highway.jpg">
+<link rel="icon" href="img/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#170b33; --ink2:#241248; --white:#ffffff;
+  --yellow:#ffd400; --magenta:#e93cff;
+  --dc:#ff7a1a; --rag:#39c6ff; --scoop:#14c2a3; --cat:#ff5fbf;
+  --radius:28px; --edge:4px; --drop:10px;
+  --display:"Dela Gothic One", system-ui, sans-serif;
+  --body:"Figtree", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--white);font:400 18px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.98;letter-spacing:-.01em}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;transition:background .25s}
+.nav.solid{background:rgba(23,11,51,.92);backdrop-filter:blur(10px)}
+.nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:20px}
+.nav .logo img{height:44px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center;font-weight:600}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 17px/1 var(--body);text-decoration:none;padding:15px 24px;border-radius:999px;white-space:nowrap;border:var(--edge) solid var(--ink);background:var(--yellow);color:var(--ink);box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn.ghost{background:var(--white)}
+.nav .btn{padding:11px 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(23,11,51,.35) 0%,rgba(23,11,51,0) 30%,rgba(23,11,51,.55) 62%,var(--ink) 100%)}
+.hero-inner{padding:0 0 9vh}
+.hero h1{font-size:clamp(52px,9.4vw,148px);text-shadow:0 6px 0 var(--ink),0 0 40px rgba(23,11,51,.6);max-width:12ch}
+.hero h1 span{display:block}
+.hero p{max-width:46ch;font-size:clamp(18px,1.6vw,22px);font-weight:600;margin:26px 0 30px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+/* proof sentence */
+.proof{background:var(--yellow);color:var(--ink);padding:clamp(56px,9vw,120px) 0;border-block:var(--edge) solid var(--ink)}
+.proof p{font-family:var(--display);font-size:clamp(34px,5.4vw,84px);line-height:1.04;max-width:18ch}
+.proof p b{font-weight:400;display:inline-block;background:var(--ink);color:var(--yellow);padding:0 .18em;border-radius:.16em;transform:rotate(-1.5deg)}
+.proof small{display:block;margin-top:28px;font:600 17px/1.5 var(--body);max-width:60ch}
+
+/* sections */
+section{padding:clamp(72px,10vw,140px) 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.head h2{font-size:clamp(44px,6.4vw,96px)}
+.head p{max-width:44ch;color:#d9d0f5;font-weight:600}
+
+/* game cartridges */
+.games{display:grid;gap:44px}
+.cart{--c:var(--dc);background:var(--c);color:var(--ink);border:var(--edge) solid var(--ink);border-radius:var(--radius);box-shadow:var(--drop) var(--drop) 0 #000;overflow:hidden}
+.cart-media{position:relative;background:var(--ink);border-bottom:var(--edge) solid var(--ink)}
+.cart-media video,.cart-media img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.cart-body{padding:clamp(26px,3.4vw,48px);display:grid;grid-template-columns:5fr 6fr;gap:20px 48px;align-items:start}
+.cart-body .intro{display:flex;flex-direction:column;gap:16px}
+.cart-body .title{display:flex;gap:18px;align-items:center}
+.cart-body .icon{width:76px;height:76px;border-radius:18px;border:var(--edge) solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.cart h3{font-size:clamp(36px,4vw,60px)}
+.cart .pitch{font-size:21px;font-weight:800;line-height:1.3}
+.cart ul{list-style:none;display:grid;gap:11px;font-weight:600;font-size:17px;padding-top:8px}
+.cart li{padding-left:28px;position:relative}
+.cart li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:var(--ink);border-radius:4px;transform:rotate(45deg)}
+.cart .links{display:flex;gap:12px;flex-wrap:wrap;padding-top:4px}
+.cart .links .btn{background:var(--white);font-size:15px;padding:12px 18px}
+.cart .links .btn.play{background:var(--ink);color:var(--white);box-shadow:0 5px 0 rgba(0,0,0,.45)}
+.cart .tag{display:inline-block;align-self:flex-start;font-weight:800;font-size:14px;background:var(--ink);color:var(--white);padding:7px 13px;border-radius:999px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:var(--edge) solid var(--ink)}
+.strip button{all:unset;cursor:zoom-in;display:block;position:relative;border-right:var(--edge) solid var(--ink);overflow:hidden;aspect-ratio:16/9;background:var(--ink)}
+.strip button:last-child{border-right:0}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.strip button:hover img,.strip button:focus-visible img{transform:scale(1.06)}
+.strip button:focus-visible{outline:3px solid var(--yellow);outline-offset:-6px}
+.cart.dc{--c:var(--dc)} .cart.rag{--c:var(--rag)} .cart.scoop{--c:var(--scoop)} .cart.cat{--c:var(--cat)}
+
+/* thumbnail wall */
+.wall{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.wall button{all:unset;cursor:zoom-in;grid-column:span 4;border-radius:18px;overflow:hidden;border:var(--edge) solid #000;aspect-ratio:16/9;background:var(--ink2);transition:transform .2s}
+.wall button.big{grid-column:span 8;grid-row:span 2;aspect-ratio:auto}
+.wall button.sq{aspect-ratio:1}
+.wall button:hover{transform:rotate(-1deg) scale(1.02)}
+.wall button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wall img{width:100%;height:100%;object-fit:cover}
+.icons{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap}
+.icons img{width:120px;height:120px;border-radius:26px;border:var(--edge) solid #000}
+
+/* trailers */
+.reels{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:start}
+.reel{border:var(--edge) solid #000;border-radius:22px;overflow:hidden;background:#000}
+.reel video{width:100%;aspect-ratio:16/9;background:#000}
+.reel figcaption{padding:16px 20px;background:var(--ink2);font-weight:600}
+.reel figcaption b{font-family:var(--display);font-weight:400;font-size:22px;display:block;margin-bottom:2px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{background:var(--white);color:var(--ink);border:var(--edge) solid #000;border-radius:22px;padding:28px 24px;box-shadow:6px 6px 0 #000}
+.svc:nth-child(1){background:var(--yellow)} .svc:nth-child(2){background:var(--rag)} .svc:nth-child(3){background:var(--scoop)} .svc:nth-child(4){background:var(--cat)}
+.svc h3{font-size:28px;margin-bottom:12px}
+.svc p{font-weight:600;font-size:16.5px}
+
+/* contact */
+.contact{margin-top:clamp(72px,10vw,140px);background:var(--magenta);color:var(--ink);border-top:var(--edge) solid #000;padding:clamp(72px,10vw,130px) 0}
+.contact h2{font-size:clamp(48px,7.6vw,120px);max-width:13ch}
+.contact p{font-size:21px;font-weight:600;max-width:46ch;margin:26px 0 34px}
+.contact .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.contact .btn{background:var(--white)}
+.contact .btn.main{background:var(--yellow)}
+footer{background:var(--ink);padding:34px 0;color:#bcb1e2;font-weight:600;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:34px;width:auto}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1400px,94vw);margin:auto}
+dialog::backdrop{background:rgba(10,4,26,.92)}
+dialog img,dialog video{max-height:86vh;width:auto;max-width:100%;border-radius:16px;border:var(--edge) solid #000;margin:auto}
+dialog .x{position:fixed;top:18px;right:22px}
+
+/* single orchestrated load moment */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 span{opacity:0;transform:translateY(40px) rotate(-2deg);animation:pop .7s cubic-bezier(.2,1.4,.4,1) forwards}
+  .hero h1 span:nth-child(2){animation-delay:.12s}
+  .hero h1 span:nth-child(3){animation-delay:.24s}
+  .hero p,.hero .ctas{opacity:0;animation:fade .6s .5s forwards}
+  @keyframes pop{to{opacity:1;transform:none}}
+  @keyframes fade{to{opacity:1}}
+}
+
+@media (max-width:980px){
+  .cart-body{grid-template-columns:1fr}
+  .cart-media video,.cart-media img{aspect-ratio:16/9}
+  .services{grid-template-columns:1fr 1fr}
+  .reels{grid-template-columns:1fr}
+  .wall button,.wall button.big{grid-column:span 6;grid-row:auto;aspect-ratio:16/9}
+}
+@media (max-width:640px){
+  .nav ul li:not(:last-child){display:none}
+  .nav{padding:14px 16px}
+  .nav .logo{font-size:16px}
+  .nav .logo img{height:36px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip button:nth-child(2){border-right:0}
+  .strip button:nth-child(-n+2){border-bottom:var(--edge) solid var(--ink)}
+  .services{grid-template-columns:1fr}
+  .wall button,.wall button.big{grid-column:span 12}
+  .icons img{width:88px;height:88px;border-radius:20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Unbound Labs home"><img src="img/logo-icon.png" alt="">Unbound Labs</a>
+  <ul>
+    <li><a href="#games">Games</a></li>
+    <li><a href="#thumbnails">Thumbnails</a></li>
+    <li><a href="#trailers">Trailers</a></li>
+    <li><a class="btn" href="#hire">Hire me</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <img class="poster" src="media/hero.jpg" alt="">
+  <video id="heroVid" muted loop playsinline preload="auto" poster="media/hero.jpg">
+    <source src="media/hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap hero-inner">
+    <h1><span>I build</span><span>Roblox games</span><span>end to end.</span></h1>
+    <p>Gameplay in Luau, thumbnails, icons, trailers and the launch. Four games live on Roblox, every system and every pixel shipped by one studio: me.</p>
+    <div class="ctas">
+      <a class="btn" href="#hire">Hire me</a>
+      <button class="btn ghost" data-video="media/dontcrash-trailer.mp4">Watch the trailer</button>
+    </div>
+  </div>
+</header>
+
+<div class="proof">
+  <div class="wrap">
+    <p>Four games live. <b>230,000</b> lines of Luau. <b>60+</b> cars on one highway. <b>7,200+</b> visits and counting.</p>
+    <small>Driving, throwing, fishing and collecting games, each one built from an empty place file to a published game with its own thumbnails, trailer and live events.</small>
+  </div>
+</div>
+
+<section id="games">
+  <div class="wrap">
+    <div class="head">
+      <h2>The games</h2>
+      <p>Designed, coded, art-directed and launched in-house. Here's what's inside each one.</p>
+    </div>
+
+    <div class="games">
+
+      <!-- Don't Crash -->
+      <article class="cart dc">
+        <div class="cart-media">
+            <video class="lazy" muted loop playsinline preload="none" poster="media/dc-nitro.jpg" data-src="media/dc-nitro.mp4"></video>
+          </div>
+          <div class="cart-body">
+            <div class="intro">
+              <span class="tag">Highway driving</span>
+              <div class="title"><img class="icon" src="img/dc-icon.jpg" alt="Don't Crash! game icon"><h3>Don't Crash!</h3></div>
+              <p class="pitch">Pick a car, floor it down a 10 km highway, weave through traffic. Hit nitro. Don't crash.</p>
+              <div class="links">
+              <button class="btn play" data-video="media/dontcrash-trailer.mp4">Watch trailer</button>
+            </div>
+            </div>
+            <ul>
+              <li>Curved 10 km highway through forest, desert dust storms, tunnels and night</li>
+              <li>Live AI traffic that changes lanes around you</li>
+              <li>A 60+ car fleet, with garage upgrades for speed, tyres and nitro</li>
+              <li>Crates where the server decides every roll, with pity protection</li>
+              <li>Saves that survive server hops, plus a telemetry funnel on onboarding</li>
+            </ul>
+          </div>
+        <div class="strip">
+          <button data-img="img/dc-highway.jpg" aria-label="Open thumbnail: purple supercar between trucks"><img loading="lazy" src="img/dc-highway.jpg" alt=""></button>
+          <button data-img="img/dc-noobpro.jpg" aria-label="Open thumbnail: noob car to pro car"><img loading="lazy" src="img/dc-noobpro.jpg" alt=""></button>
+          <button data-img="img/dc-10000.jpg" aria-label="Open thumbnail: 10,000 metres with nitro"><img loading="lazy" src="img/dc-10000.jpg" alt=""></button>
+          <button data-img="img/dc-rainbow.jpg" aria-label="Open thumbnail: rainbow McLaren"><img loading="lazy" src="img/dc-rainbow.jpg" alt=""></button>
+        </div>
+      </article>
+
+      <!-- Throw a Ragdoll -->
+      <article class="cart rag">
+        <div class="cart-media">
+            <video class="lazy" muted loop playsinline preload="none" poster="media/ragdoll-secret.jpg" data-src="media/ragdoll-secret.mp4"></video>
+          </div>
+          <div class="cart-body">
+            <div class="intro">
+              <span class="tag">Physics throwing simulator</span>
+              <div class="title"><img class="icon" src="img/icon-throw.jpg" alt="+1 Throw a Ragdoll game icon"><h3>+1 Throw a Ragdoll</h3></div>
+              <p class="pitch">Every throw makes you stronger. Launch your ragdoll further, unlock new worlds, find the secret throw.</p>
+              <div class="links">
+              <a class="btn play" href="https://www.roblox.com/games/140423531241004" target="_blank" rel="noopener">Play on Roblox</a>
+              <button class="btn" data-video="media/ragdoll-trailer.mp4">Watch trailer</button>
+            </div>
+            </div>
+            <ul>
+              <li>Power pads that stack your throw multiplier higher and higher</li>
+              <li>Unlockable worlds, each with its own cinematic reveal</li>
+              <li>A hidden secret-throw cinematic and a lab-incident event</li>
+              <li>Pet crates, a jackpot reel and timed admin-abuse live events</li>
+              <li>7,200+ visits and 200+ favorites on this place</li>
+            </ul>
+          </div>
+        <div class="strip">
+          <button data-img="img/throw-power.jpg" aria-label="Open thumbnail: 1 power vs 1,000,000 power"><img loading="lazy" src="img/throw-power.jpg" alt=""></button>
+          <button data-img="img/throw-distance.jpg" aria-label="Open thumbnail: distance throw"><img loading="lazy" src="img/throw-distance.jpg" alt=""></button>
+          <button data-img="img/throw-boom.jpg" aria-label="Open thumbnail: explosion throw"><img loading="lazy" src="img/throw-boom.jpg" alt=""></button>
+          <button data-img="img/throw-levels.jpg" aria-label="Open thumbnail: levels"><img loading="lazy" src="img/throw-levels.jpg" alt=""></button>
+        </div>
+      </article>
+
+      <!-- Scoop a Fish -->
+      <article class="cart scoop">
+        <div class="cart-media">
+            <img src="img/scoop-kraken.jpg" alt="Scoop a Fish! key art: a giant kraken rising under a fishing net">
+          </div>
+          <div class="cart-body">
+            <div class="intro">
+              <span class="tag">Fishing adventure</span>
+              <div class="title"><img class="icon" src="img/icon-scoop.jpg" alt="Scoop a Fish! game icon"><h3>Scoop a Fish!</h3></div>
+              <p class="pitch">Time your throw, scoop the sea, and pray the thing under the net isn't the kraken.</p>
+              <div class="links">
+              <a class="btn play" href="https://www.roblox.com/games/72990783973356" target="_blank" rel="noopener">Play on Roblox</a>
+            </div>
+            </div>
+            <ul>
+              <li>Timing-meter throws where the server rolls every catch</li>
+              <li>Boss fights, including a brick megalodon</li>
+              <li>Sail between islands, all the way to Lava Island</li>
+              <li>Aquariums where every fish you've caught swims around</li>
+              <li>Skill tree, quests, crates and a full fish index</li>
+            </ul>
+          </div>
+        <div class="strip">
+          <button data-img="img/scoop-kraken.jpg" aria-label="Open thumbnail: kraken under the net"><img loading="lazy" src="img/scoop-kraken.jpg" alt=""></button>
+          <button data-img="img/scoop-noobpro.jpg" aria-label="Open thumbnail: noob vs pro fisherman"><img loading="lazy" src="img/scoop-noobpro.jpg" alt=""></button>
+          <button data-img="img/scoop-vortex.jpg" aria-label="Open thumbnail: vortex catch"><img loading="lazy" src="img/scoop-vortex.jpg" alt=""></button>
+          <button data-img="img/scoop-title.jpg" aria-label="Open thumbnail: title art"><img loading="lazy" src="img/scoop-title.jpg" alt=""></button>
+        </div>
+      </article>
+
+      <!-- Catboys -->
+      <article class="cart cat">
+        <div class="cart-media">
+            <img src="img/cat-mystery.jpg" alt="Throw Toys for Catboys key art: a toy flying toward a mystery silhouette">
+          </div>
+          <div class="cart-body">
+            <div class="intro">
+              <span class="tag">Throw and collect</span>
+              <div class="title"><h3>Throw Toys for Catboys</h3></div>
+              <p class="pitch">Throw a toy, see who chases it. Collect them all, fill your pen, build up the town.</p>
+              <div class="links">
+              <a class="btn play" href="https://www.roblox.com/games/131432193895737" target="_blank" rel="noopener">Play on Roblox</a>
+            </div>
+            </div>
+            <ul>
+              <li>Your own plot and pen, with upgrades</li>
+              <li>Egg hatching and a collection index with rewards</li>
+              <li>Training, quests and lucky throws</li>
+              <li>A shared town with a café and clubhouse</li>
+            </ul>
+          </div>
+        <div class="strip">
+          <button data-img="img/cat-mystery.jpg" aria-label="Open thumbnail: mystery catch"><img loading="lazy" src="img/cat-mystery.jpg" alt=""></button>
+          <button data-img="img/cat-rainbow.jpg" aria-label="Open thumbnail: 1 in 999B rainbow"><img loading="lazy" src="img/cat-rainbow.jpg" alt=""></button>
+          <button data-img="img/cat-bell.jpg" aria-label="Open thumbnail: bell throw"><img loading="lazy" src="img/cat-bell.jpg" alt=""></button>
+          <button data-img="img/throw-pads.jpg" aria-label="Open thumbnail: power pads"><img loading="lazy" src="img/throw-pads.jpg" alt=""></button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="thumbnails">
+  <div class="wrap">
+    <div class="head">
+      <h2>Thumbnails</h2>
+      <p>One idea per tile, readable at phone size. Every one of these ran on a live Roblox game page. Click any to see it full size.</p>
+    </div>
+    <div class="wall">
+      <button class="big" data-img="img/dc-highway.jpg" aria-label="Open: Don't Crash highway"><img loading="lazy" src="img/dc-highway.jpg" alt="Purple supercar threading between two trucks on a highway"></button>
+      <button data-img="img/throw-power.jpg" aria-label="Open: 1 power vs 1,000,000 power"><img loading="lazy" src="img/throw-power.jpg" alt="Split image: a weak throw vs a huge throw"></button>
+      <button data-img="img/dc-noobpro.jpg" aria-label="Open: noob to pro"><img loading="lazy" src="img/dc-noobpro.jpg" alt="Rusty car next to a purple supercar, noob vs pro"></button>
+      <button data-img="img/scoop-kraken.jpg" aria-label="Open: kraken"><img loading="lazy" src="img/scoop-kraken.jpg" alt="Kraken rising under a fishing net"></button>
+      <button data-img="img/dc-fuel.jpg" aria-label="Open: 1% fuel"><img loading="lazy" src="img/dc-fuel.jpg" alt="Panicked player next to a car on 1% fuel"></button>
+      <button data-img="img/throw-hero.jpg" aria-label="Open: ragdoll hero"><img loading="lazy" src="img/throw-hero.jpg" alt="Ragdoll mid-throw"></button>
+      <button data-img="img/cat-rainbow.jpg" aria-label="Open: 1 in 999B"><img loading="lazy" src="img/cat-rainbow.jpg" alt="Rainbow catboy, 1 in 999B"></button>
+      <button data-img="img/dc-10000.jpg" aria-label="Open: 10,000 M"><img loading="lazy" src="img/dc-10000.jpg" alt="Supercar on nitro at 10,000 metres"></button>
+      <button data-img="img/scoop-vortex.jpg" aria-label="Open: vortex"><img loading="lazy" src="img/scoop-vortex.jpg" alt="Fishing vortex"></button>
+    </div>
+    <div class="icons" aria-label="Game icons">
+      <img loading="lazy" src="img/dc-icon.jpg" alt="Don't Crash! icon">
+      <img loading="lazy" src="img/icon-throw.jpg" alt="Throw a Ragdoll icon">
+      <img loading="lazy" src="img/icon-pads.jpg" alt="Throw a Ragdoll power pads icon">
+      <img loading="lazy" src="img/icon-scoop.jpg" alt="Scoop a Fish! icon">
+    </div>
+  </div>
+</section>
+
+<section id="trailers">
+  <div class="wrap">
+    <div class="head">
+      <h2>Trailers</h2>
+      <p>Captured in-engine, cut for the Roblox store page and for Shorts.</p>
+    </div>
+    <div class="reels">
+      <figure class="reel">
+        <video controls preload="none" poster="media/hero.jpg"><source src="media/dontcrash-trailer.mp4" type="video/mp4"></video>
+        <figcaption><b>Don't Crash! launch trailer</b>32 seconds: traffic, red lanes, nitro, dust storms, garage upgrades.</figcaption>
+      </figure>
+      <figure class="reel">
+        <video controls preload="none" poster="media/ragdoll-pads.jpg"><source src="media/ragdoll-trailer.mp4" type="video/mp4"></video>
+        <figcaption><b>+1 Throw a Ragdoll store video</b>41 seconds: power pads, worlds, the secret throw.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I can do for your game</h2>
+    </div>
+    <div class="services">
+      <div class="svc"><h3>Thumbnails and icons</h3><p>A hook you get in one second, built to read at phone size, with clean and numbered versions ready to test.</p></div>
+      <div class="svc"><h3>Trailers and Shorts</h3><p>In-engine capture, edit and titles. 16:9 for the store page, 9:16 for TikTok and Shorts.</p></div>
+      <div class="svc"><h3>Gameplay systems</h3><p>Luau for crates, shops, saves, quests, daily rewards and telemetry, written so the server stays in charge.</p></div>
+      <div class="svc"><h3>Launch and ads</h3><p>Sponsored ads, store page copy, and reading Creator Analytics to find out where players drop.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="contact" id="hire">
+  <div class="wrap">
+    <h2>Send me your game.</h2>
+    <p>I'll play it and send back three thumbnail ideas for it, free. If you like one, we talk about the rest.</p>
+    <div class="ctas">
+      <a class="btn main" href="https://www.roblox.com/users/447980019/profile" target="_blank" rel="noopener">Message me on Roblox</a>
+      <!--DISCORD--><!--/DISCORD-->
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-wide.png" alt="Unbound Labs">
+    <span>Unbound Labs, run by BonClay (@Dgenerationx007). Remote, GMT+3.</span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Preview">
+  <button class="btn x" id="lbClose">Close</button>
+  <div id="lbBody"></div>
+</dialog>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hv=document.getElementById('heroVid');
+if(!reduce){hv.play().catch(()=>{})}
+
+// lazy-load and play loops only while visible
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  const v=e.target;
+  if(e.isIntersecting){ if(!v.src){v.src=v.dataset.src} if(!reduce) v.play().catch(()=>{}) }
+  else v.pause();
+}),{rootMargin:'200px'});
+document.querySelectorAll('video.lazy').forEach(v=>io.observe(v));
+
+// lightbox
+const lb=document.getElementById('lb'),body=document.getElementById('lbBody');
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-img],[data-video]'); if(!t) return;
+  body.innerHTML='';
+  if(t.dataset.img){const i=new Image();i.src=t.dataset.img;i.alt=t.getAttribute('aria-label')||'';body.append(i)}
+  else{const v=document.createElement('video');v.src=t.dataset.video;v.controls=true;v.autoplay=true;v.playsInline=true;body.append(v)}
+  lb.showModal();
+});
+const close=()=>{lb.close();body.innerHTML=''};
+document.getElementById('lbClose').onclick=close;
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+lb.addEventListener('close',()=>{body.innerHTML=''});
+</script>
+</body>
+</html>
